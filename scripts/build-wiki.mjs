@@ -11,7 +11,7 @@ import { MODS, loadPages } from './lib/content.mjs'
 
 const root = process.cwd()
 const outDir = path.join(root, '_site')
-const SITE = 'https://vorn-mc.github.io/Vorn-MC'
+const SITE = 'https://vorn-mc.github.io/.github'
 
 const esc = (s = '') =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -100,7 +100,7 @@ function layout({ pages, page, html }) {
 
   const sidebar = sidebarHtml(pages, page)
   const pager = pagerHtml(pages, page)
-  const editUrl = `https://github.com/Vorn-MC/Vorn-MC/blob/main/wiki/content/${page.rel.split(path.sep).join('/')}`
+  const editUrl = `https://github.com/Vorn-MC/.github/blob/main/wiki/content/${page.rel.split(path.sep).join('/')}`
 
   const document = `<!doctype html>
 <html lang="en">
@@ -149,7 +149,7 @@ function layout({ pages, page, html }) {
     <footer class="docs-footer">
       <a href="${editUrl}" rel="noopener">Edit this page on GitHub</a>
       <span>·</span>
-      <a href="https://github.com/Vorn-MC/Vorn-MC/tree/main/wiki/content" rel="noopener">MDX source</a>
+      <a href="https://github.com/Vorn-MC/.github/tree/main/wiki/content" rel="noopener">MDX source</a>
     </footer>
   </main>
 </div>

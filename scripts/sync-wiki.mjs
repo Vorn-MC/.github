@@ -9,7 +9,7 @@ const GISTS_FILE = path.join(root, 'wiki/.gists.json')
 const TOKEN = process.env.WIKI_TOKEN || process.env.GITHUB_PAT || process.env.GITHUB_TOKEN
 const DRY = process.argv.includes('--dry-run')
 const API = 'https://api.github.com'
-const SITE = 'https://vorn-mc.github.io/Vorn-MC'
+const SITE = 'https://vorn-mc.github.io/.github'
 
 const WIKI_NAMES = {
   index: 'Home',
@@ -78,7 +78,7 @@ function footer(mod, gist) {
   return [
     '[Vorn-MC](https://github.com/Vorn-MC)',
     `[Docs](${SITE}/wiki/${mod.slug}/)`,
-    `[MDX source](https://github.com/Vorn-MC/Vorn-MC/tree/main/wiki/content/${mod.slug})`,
+    `[MDX source](https://github.com/Vorn-MC/.github/tree/main/wiki/content/${mod.slug})`,
     gist ? `[Gist](${gist.url})` : '',
   ]
     .filter(Boolean)

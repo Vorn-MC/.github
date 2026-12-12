@@ -6,7 +6,7 @@
 
 <p align="center">
   Minecraft mods for Fabric, Forge and NeoForge.<br>
-  <a href="https://vorn-mc.github.io/Vorn-MC/">vorn-mc.github.io/Vorn-MC</a>
+  <a href="https://vorn-mc.github.io/.github/">vorn-mc.github.io/Vorn-MC</a>
 </p>
 
 ## Contents

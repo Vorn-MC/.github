@@ -6,8 +6,8 @@
 
 <p align="center">
   Open Minecraft mods for Fabric, Forge and NeoForge.<br>
-  <a href="https://vorn-mc.github.io/Vorn-MC/">Website</a> ·
-  <a href="https://vorn-mc.github.io/Vorn-MC/wiki/">Documentation</a>
+  <a href="https://vorn-mc.github.io/.github/">Website</a> ·
+  <a href="https://vorn-mc.github.io/.github/wiki/">Documentation</a>
 </p>
 
 ## Mods
@@ -21,7 +21,7 @@ The documentation is written in MDX under [`wiki/content/`](wiki/content/) and p
 
 | Output | Where |
 | --- | --- |
-| Static docs site | https://vorn-mc.github.io/Vorn-MC/wiki/ |
+| Static docs site | https://vorn-mc.github.io/.github/wiki/ |
 | Invsize GitHub wiki | https://github.com/Vorn-MC/Invsize/wiki |
 | StackableTools GitHub wiki | https://github.com/Vorn-MC/StackableTools/wiki |
 
