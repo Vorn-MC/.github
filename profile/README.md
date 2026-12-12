@@ -7,7 +7,7 @@
 <p align="center">
   Open Minecraft mods for Fabric, Forge and NeoForge.<br>
   <a href="https://vorn-mc.github.io/.github/">Website</a> ·
-  <a href="https://vorn-mc.github.io/.github/wiki/">Documentation</a>
+  <a href="https://vorn-mc.github.io/wikis/">Documentation</a>
 </p>
 
 ## Mods
