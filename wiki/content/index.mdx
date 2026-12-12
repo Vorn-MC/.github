@@ -1,0 +1,23 @@
+---
+title: Documentation
+description: "Guides for Vorn-MC Minecraft mods: Invsize and StackableTools."
+order: 0
+---
+
+Vorn-MC builds small, configurable Minecraft mods. The documentation is written in MDX and published twice: as this site and on each mod's GitHub wiki.
+
+## Mods
+
+### [Invsize](/wiki/invsize/)
+
+Configurable inventory size for Minecraft 1.20.1 on Fabric and Forge. Choose a fixed size, unlock rows through advancements, or grow the inventory with an expansion item.
+
+### [StackableTools](/wiki/stackabletools/)
+
+Stackable tools, potions and enchanted books for Fabric, NeoForge and Horizon, with per-item and per-tag overrides.
+
+## How these docs work
+
+- Every page lives in [`wiki/content`](https://github.com/Vorn-MC/Vorn-MC/tree/main/wiki/content) as MDX.
+- `npm run build` renders the static site.
+- `npm run wiki:sync` mirrors each mod's pages to its GitHub wiki and to a public gist.
