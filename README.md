@@ -22,7 +22,7 @@ The documentation is written in MDX under [`wiki/content/`](wiki/content/) and p
 | Output | Where |
 | --- | --- |
 | Static docs site | https://vorn-mc.github.io/.github/wiki/ |
-| Invsize GitHub wiki | https://github.com/Vorn-MC/Invsize/wiki |
+| Invsize GitHub wiki | Prepared, blocked while `Vorn-MC/Invsize` is private |
 | StackableTools GitHub wiki | https://github.com/Vorn-MC/StackableTools/wiki |
 
 Each mod also has a multi-file gist mirror:
@@ -51,6 +51,8 @@ npm run wiki:sync  # pushes wikis and updates gists (needs a token)
 ```
 
 `wiki:sync` reads `WIKI_TOKEN` (or `GITHUB_PAT`), which must have `repo` and `gist` scopes. GitHub does not expose an API to create wiki pages, so each wiki must contain one page before the first sync.
+
+GitHub Free only enables wikis on public repositories. StackableTools is public, so its wiki is live. Invsize is private; its documentation is available on the site and in the gist, and its wiki will sync once the repository is public or the organisation moves to GitHub Team.
 
 ## License
 

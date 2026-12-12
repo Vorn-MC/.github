@@ -196,7 +196,7 @@ async function syncWiki(mod, files, env) {
   } catch {
     return {
       ok: false,
-      reason: `Wiki not initialized. Open https://github.com/Vorn-MC/${mod.repo}/wiki, create the first page (title: Home), then run npm run wiki:sync again.`,
+      reason: `Wiki not initialized, or the repository is private on a plan without private wikis. For a public repository, open https://github.com/Vorn-MC/${mod.repo}/wiki, create the first page (title: Home), then run npm run wiki:sync again. GitHub Free only enables wikis on public repositories.`,
     }
   }
 
