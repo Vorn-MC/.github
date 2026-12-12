@@ -1,7 +1,7 @@
 # Vorn-MC
 
 <p align="center">
-  <img src="assets/branding/vorn-mc-logo.svg" alt="Vorn-MC logo" width="140">
+  <img src="../assets/branding/vorn-mc-logo.svg" alt="Vorn-MC logo" width="140">
 </p>
 
 <p align="center">
