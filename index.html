@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vorn-MC — Minecraft Mods</title>
-<meta name="description" content="Vorn-MC publishes open Minecraft mods for Fabric, Forge and NeoForge: configurable inventory size, stackable tools, and no clutter.">
+<meta name="description" content="Vorn-MC publishes open Minecraft mods for Fabric, Forge and NeoForge: configurable inventory size, stackable tools, and smarter structure placement.">
 <meta name="theme-color" content="#0B0E12">
 <link rel="icon" href="assets/branding/vorn-mc-logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/branding/vorn-mc-logo-128.png">
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vorn-MC — Minecraft Mods">
-<meta property="og:description" content="Open Minecraft mods for Fabric, Forge and NeoForge: configurable inventory size, stackable tools.">
+<meta property="og:description" content="Open Minecraft mods for Fabric, Forge and NeoForge: inventory size, stackable tools and smarter structure placement.">
 <meta property="og:url" content="https://vorn-mc.github.io/.github/">
-<meta property="og:image" content="https://vorn-mc.github.io/.github/assets/branding/vorn-mc-logo-1024.png">
+<meta property="og:image" content="https://vorn-mc.github.io/.github/assets/social/vorn-mc.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vorn-mc.github.io/.github/assets/social/vorn-mc.png">
 </head>
 <body>
 <a class="skip" href="#mods">Skip to the mods</a>
@@ -39,8 +42,8 @@
   <section class="hero wrap">
     <div class="hero-copy">
       <p class="eyebrow">MINECRAFT MODS</p>
-      <h1>Mods that take care of your inventory.</h1>
-      <p class="lede">Vorn-MC publishes open mods for Fabric, Forge and NeoForge. Configurable inventory mechanics, without the clutter.</p>
+      <h1>Mods that clean up Minecraft.</h1>
+      <p class="lede">Vorn-MC publishes open mods for Fabric, Forge and NeoForge. Inventory, stacking and world generation, without the clutter.</p>
       <div class="actions">
         <a class="btn" href="#mods">Explore the mods</a>
         <a class="btn btn-ghost" href="https://github.com/Vorn-MC" rel="noopener">View on GitHub</a>
@@ -54,24 +57,14 @@
   <section id="mods" class="wrap section">
     <div class="section-head">
       <p class="eyebrow">THE MODS</p>
-      <h2>Two mods, one goal.</h2>
+      <h2>Three mods, one goal.</h2>
     </div>
 
     <div class="mods">
       <article class="mod-card">
         <div class="mod-top">
           <span class="mod-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="26" height="26">
-              <rect x="3" y="3" width="7" height="7" rx="2" fill="#C9FF80"/>
-              <rect x="12.5" y="3" width="7" height="7" rx="2" fill="#24303C"/>
-              <rect x="22" y="3" width="7" height="7" rx="2" fill="#6FE05E"/>
-              <rect x="3" y="12.5" width="7" height="7" rx="2" fill="#6FE05E"/>
-              <rect x="12.5" y="12.5" width="7" height="7" rx="2" fill="#24303C"/>
-              <rect x="22" y="12.5" width="7" height="7" rx="2" fill="#6FE05E"/>
-              <rect x="3" y="22" width="7" height="7" rx="2" fill="#24303C"/>
-              <rect x="12.5" y="22" width="7" height="7" rx="2" fill="#6FE05E"/>
-              <rect x="22" y="22" width="7" height="7" rx="2" fill="#24303C"/>
-            </svg>
+            <img src="assets/mods/invsize.svg" alt="" width="26" height="26">
           </span>
           <span class="mod-version">1.20.1</span>
         </div>
@@ -92,11 +85,7 @@
       <article class="mod-card">
         <div class="mod-top">
           <span class="mod-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="26" height="26">
-              <rect x="6" y="5" width="20" height="5.5" rx="2.5" fill="#C9FF80"/>
-              <rect x="4" y="13.25" width="24" height="5.5" rx="2.5" fill="#6FE05E"/>
-              <rect x="9" y="21.5" width="14" height="5.5" rx="2.5" fill="#1E9955"/>
-            </svg>
+            <img src="assets/mods/stackabletools.svg" alt="" width="26" height="26">
           </span>
           <span class="mod-version">1.20 → 26.3</span>
         </div>
@@ -112,6 +101,27 @@
           <a href="https://github.com/Vorn-MC/StackableTools" rel="noopener">Source <span aria-hidden="true">↗</span></a>
           <a href="https://modrinth.com/mod/stackabletools" rel="noopener">Modrinth <span aria-hidden="true">↗</span></a>
           <a href="https://www.curseforge.com/minecraft/mc-mods/stackabletools" rel="noopener">CurseForge <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="mod-card">
+        <div class="mod-top">
+          <span class="mod-icon" aria-hidden="true">
+            <img src="assets/mods/groundrules.svg" alt="" width="26" height="26">
+          </span>
+          <span class="mod-version">26.1 → 26.4</span>
+        </div>
+        <h3>Ground Rules</h3>
+        <p>Structures keep their distance, surface structures move to flat ground, and nothing carves into a mountain. Rules are per tag, structure or dimension.</p>
+        <ul class="tags">
+          <li>Fabric</li>
+          <li>Forge</li>
+          <li>Worldgen</li>
+        </ul>
+        <div class="mod-links">
+          <a href="https://vorn-mc.github.io/wikis/groundrules/">Docs</a>
+          <a href="https://github.com/Vorn-MC/GroundRules" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Vorn-MC/GroundRules/releases" rel="noopener">Download <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
@@ -136,7 +146,7 @@
     <nav aria-label="Footer links">
       <a href="https://vorn-mc.github.io/wikis/">Docs</a>
       <a href="https://github.com/Vorn-MC" rel="noopener">GitHub</a>
-      <a href="https://github.com/Vorn-MC/.github/tree/main/assets/branding" rel="noopener">Branding</a>
+      <a href="https://github.com/Vorn-MC/.github/tree/main/assets" rel="noopener">Assets</a>
     </nav>
   </div>
 </footer>
