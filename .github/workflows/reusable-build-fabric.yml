@@ -53,7 +53,9 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
         run: |
           for attempt in 1 2 3; do
-            ./gradlew ${{ inputs.gradle-args }} --no-daemon && exit 0
+            if ./gradlew ${{ inputs.gradle-args }} --no-daemon; then
+              exit 0
+            fi
             echo "Gradle failed on attempt $attempt, retrying in 20s"
             sleep 20
           done
