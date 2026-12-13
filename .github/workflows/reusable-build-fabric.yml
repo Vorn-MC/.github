@@ -51,7 +51,13 @@ jobs:
 
       - name: Build
         working-directory: ${{ inputs.working-directory }}
-        run: ./gradlew ${{ inputs.gradle-args }} --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew ${{ inputs.gradle-args }} --no-daemon && exit 0
+            echo "Gradle failed on attempt $attempt, retrying in 20s"
+            sleep 20
+          done
+          exit 1
 
       - name: Upload jars
         uses: actions/upload-artifact@v4
