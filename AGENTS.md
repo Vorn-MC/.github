@@ -2,6 +2,30 @@
 
 This repository is the public face of the Vorn-MC Minecraft mods: the organisation profile, the landing page, the shared brand assets and the cross-repository conventions.
 
+## Shared conventions (all Vorn-MC repositories)
+
+These rules apply to every repository in the organisation. Each repository has a short `AGENTS.md` that links back to this section for the common instructions.
+
+### English only
+
+- Write code, identifiers, comments, commit messages and documentation in English.
+- This covers README files, documentation pages, issues, pull requests and code review comments.
+- Do not add translated copies of documentation unless a repository explicitly supports localisation.
+
+### Small, regular commits
+
+- Make one logical change per commit. Do not mix formatting, refactoring and behaviour changes.
+- Use a short imperative subject line, for example `Fix inventory row clamp`.
+- Commit as soon as a change is coherent and verified; do not accumulate a large working tree.
+
+### Push after every commit
+
+- Branch from the repository's default branch, then push the working branch after every commit so the branch and CI stay current.
+- If the repository's workflows only run on pull requests, open the pull request early so each push triggers CI.
+- Check the workflow result before continuing. Fix a red build before adding more work.
+- Never push directly to `main`; push a feature branch instead.
+- Mention every repository touched, because a mod change often spans a mod repository and `Vorn-MC/wikis`.
+
 ## What lives here
 
 | Path | Purpose |
@@ -108,7 +132,6 @@ npm run wiki:sync  # pushes GitHub wikis and gists, needs WIKI_TOKEN
 
 Documentation conventions:
 
-- English only.
 - Write for the player first, then the pack author, then the mod developer.
 - Show defaults and exact file paths.
 - State which settings need a restart and which reload at runtime.
@@ -140,13 +163,6 @@ Then:
 - Check that every new asset URL resolves under `assets/`.
 - Check the docs site for broken internal links.
 - Do not commit `node_modules/`, `_site/`, `.openhands/`, tokens or generated caches.
-
-## Commits and pull requests
-
-- Branch from `main`; do not push directly to `main`.
-- Keep commits focused and describe the user-visible change.
-- Mention every repository touched, because a mod change often spans this repository and `Vorn-MC/wikis`.
-- Do not open a pull request or push a branch unless the user asked for it.
 
 ## Security
 
