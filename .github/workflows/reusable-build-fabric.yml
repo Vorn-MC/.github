@@ -1,0 +1,61 @@
+name: Reusable Fabric build
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        description: JDK version
+        required: false
+        type: string
+        default: "21"
+      gradle-args:
+        description: Gradle arguments
+        required: false
+        type: string
+        default: "build"
+      working-directory:
+        description: Directory containing the Gradle wrapper
+        required: false
+        type: string
+        default: "."
+      artifact-name:
+        description: Uploaded artifact name
+        required: false
+        type: string
+        default: "mod-jars"
+      artifact-path:
+        description: Uploaded artifact path
+        required: false
+        type: string
+        default: "build/libs/*.jar"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        working-directory: ${{ inputs.working-directory }}
+        run: ./gradlew ${{ inputs.gradle-args }} --no-daemon
+
+      - name: Upload jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: ${{ inputs.artifact-path }}
+          if-no-files-found: error

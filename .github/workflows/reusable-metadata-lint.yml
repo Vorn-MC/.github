@@ -1,0 +1,51 @@
+name: Reusable metadata lint
+
+on:
+  workflow_call:
+    inputs:
+      mod-id:
+        description: Expected mod ID
+        required: false
+        type: string
+        default: ""
+      package-root:
+        description: Expected package root directory
+        required: false
+        type: string
+        default: ""
+      require-changelog:
+        description: Require CHANGELOG.md
+        required: false
+        type: boolean
+        default: true
+      require-ci:
+        description: Require a reusable workflow caller
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout conventions
+        uses: actions/checkout@v4
+        with:
+          repository: Vorn-MC/.github
+          ref: main
+          path: .vorn-ci
+
+      - name: Check conventions
+        env:
+          MOD_ID: ${{ inputs.mod-id }}
+          PACKAGE_ROOT: ${{ inputs.package-root }}
+          REQUIRE_CHANGELOG: ${{ inputs.require-changelog }}
+          REQUIRE_CI: ${{ inputs.require-ci }}
+        run: bash .vorn-ci/scripts/check-conventions.sh

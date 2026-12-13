@@ -1,0 +1,44 @@
+name: Reusable game tests
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        description: JDK version
+        required: false
+        type: string
+        default: "21"
+      task:
+        description: Gradle game test task
+        required: false
+        type: string
+        default: "runGameTest"
+      working-directory:
+        description: Directory containing the Gradle wrapper
+        required: false
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  gametest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run game tests
+        working-directory: ${{ inputs.working-directory }}
+        run: ./gradlew ${{ inputs.task }} --no-daemon

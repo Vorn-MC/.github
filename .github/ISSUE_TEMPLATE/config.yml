@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://vorn-mc.github.io/wikis/
+    about: Read the installation, configuration and troubleshooting pages first.
+  - name: Discussions
+    url: https://github.com/Vorn-MC/.github/discussions
+    about: Ask a question or discuss a mod idea.

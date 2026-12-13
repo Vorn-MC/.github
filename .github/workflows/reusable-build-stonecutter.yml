@@ -1,0 +1,63 @@
+name: Reusable Stonecutter build
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        description: JDK version
+        required: false
+        type: string
+        default: "25"
+      versions:
+        description: JSON array of Stonecutter versions
+        required: true
+        type: string
+      task:
+        description: Gradle task to run for each version
+        required: false
+        type: string
+        default: "buildAndCollect"
+      artifact-name:
+        description: Uploaded artifact name prefix
+        required: false
+        type: string
+        default: "mod-jars"
+      artifact-path:
+        description: Uploaded artifact path
+        required: false
+        type: string
+        default: "build/libs/**/*.jar"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(inputs.versions) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build ${{ matrix.version }}
+        run: ./gradlew :${{ matrix.version }}:${{ inputs.task }} --no-daemon
+
+      - name: Upload jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact-name }}-${{ matrix.version }}
+          path: ${{ inputs.artifact-path }}
+          if-no-files-found: error

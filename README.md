@@ -15,6 +15,7 @@
 - [Invsize](https://github.com/Vorn-MC/Invsize) — configurable inventory size for Minecraft 1.20.1 (Fabric, Forge).
 - [StackableTools](https://github.com/Vorn-MC/StackableTools) — stackable tools, potions and enchanted books (Fabric, NeoForge, Horizon).
 - [Ground Rules](https://github.com/Vorn-MC/GroundRules) — smarter structure placement for Minecraft 26.x (Fabric, Forge).
+- [Wayweaver](https://github.com/Vorn-MC/Wayweaver) — scenic, terrain-following roads between villages and structures (Fabric).
 
 ## Repositories
 
@@ -25,10 +26,11 @@
 | [`Vorn-MC/Invsize`](https://github.com/Vorn-MC/Invsize) | Inventory size mod |
 | [`Vorn-MC/StackableTools`](https://github.com/Vorn-MC/StackableTools) | Stackable items mod |
 | [`Vorn-MC/GroundRules`](https://github.com/Vorn-MC/GroundRules) | Structure placement mod |
+| [`Vorn-MC/Wayweaver`](https://github.com/Vorn-MC/Wayweaver) | Road network mod |
 
 ## Documentation
 
-The documentation is written in MDX in [`Vorn-MC/wikis`](https://github.com/Vorn-MC/wikis) and published in three places:
+The documentation is written in MDX in [`Vorn-MC/wikis`](https://github.com/Vorn-MC/wikis) and published in several places:
 
 | Output | Where |
 | --- | --- |
@@ -36,8 +38,9 @@ The documentation is written in MDX in [`Vorn-MC/wikis`](https://github.com/Vorn
 | StackableTools GitHub wiki | https://github.com/Vorn-MC/StackableTools/wiki |
 | Invsize GitHub wiki | https://github.com/Vorn-MC/Invsize/wiki |
 | Ground Rules GitHub wiki | https://github.com/Vorn-MC/GroundRules/wiki |
+| Wayweaver GitHub wiki | https://github.com/Vorn-MC/Wayweaver/wiki |
 
-Each mod also has a multi-file gist mirror created by `npm run wiki:sync`:
+Released mods also have a multi-file gist mirror created by `npm run wiki:sync`:
 
 - Invsize: https://gist.github.com/YoannDev90/be8be4899a88b13d320d4e57a14331d6
 - StackableTools: https://gist.github.com/YoannDev90/d0c8c88523c593517c00008affc562ca
@@ -70,3 +73,4 @@ MIT for the site and branding. Each mod keeps its own licence:
 | Invsize | Apache-2.0 |
 | StackableTools | CC0-1.0 |
 | Ground Rules | MIT |
+| Wayweaver | CC0-1.0 |
