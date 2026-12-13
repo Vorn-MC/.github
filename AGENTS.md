@@ -20,9 +20,10 @@ These rules apply to every repository in the organisation. Each repository has a
 
 ### Push after every commit
 
-- Push the working branch after every commit so CI starts immediately and failures surface early.
+- Branch from the repository's default branch, then push the working branch after every commit so the branch and CI stay current.
+- If the repository's workflows only run on pull requests, open the pull request early so each push triggers CI.
 - Check the workflow result before continuing. Fix a red build before adding more work.
-- Never push directly to `main`; push a feature branch and open a pull request when the user asked for one.
+- Never push directly to the default branch (`main`, or `dev` where that is the default); push a feature branch instead.
 - Mention every repository touched, because a mod change often spans a mod repository and `Vorn-MC/wikis`.
 
 ## What lives here
