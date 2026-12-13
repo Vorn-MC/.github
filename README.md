@@ -5,14 +5,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/badges/fabric.svg" alt="Fabric">
-  <img src="assets/badges/forge.svg" alt="Forge">
-  <img src="assets/badges/neoforge.svg" alt="NeoForge">
-  <img src="assets/badges/minecraft.svg" alt="Minecraft 26.x">
-  <img src="assets/badges/license-mit.svg" alt="MIT">
-</p>
-
-<p align="center">
   Open Minecraft mods for Fabric, Forge and NeoForge.<br>
   <a href="https://vorn-mc.github.io/.github/">Website</a> ·
   <a href="https://vorn-mc.github.io/wikis/">Documentation</a>
@@ -56,8 +48,6 @@ Each mod also has a multi-file gist mirror created by `npm run wiki:sync`:
 The `assets/` tree is deployed with the site and reused by every mod repository:
 
 - `assets/branding/` — logo (SVG + PNG 1024/512/128/64) and preview sheet
-- `assets/mods/` — one 128×128 SVG icon per mod
-- `assets/badges/` — loader, Minecraft, Java, side and licence badges
 - `assets/social/` — 1280×640 social preview cards
 - `scripts/make-social.py` — regenerates the social cards with Pillow
 
@@ -66,7 +56,7 @@ Public asset base URL: `https://vorn-mc.github.io/.github/assets/`. See [`assets
 ## Repository layout
 
 - `index.html`, `style.css` — landing page
-- `assets/` — branding, mod icons, badges and social previews
+- `assets/` — branding and social previews
 - `profile/README.md` — organisation profile
 - `.github/workflows/pages.yml` — deploys the landing page and assets
 - `AGENTS.md` — repository conventions, mod matrix and documentation workflow
