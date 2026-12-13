@@ -37,6 +37,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         task: ${{ fromJSON(inputs.tasks) }}
     steps:
@@ -54,7 +55,13 @@ jobs:
 
       - name: Build ${{ matrix.task }}
         working-directory: ${{ inputs.working-directory }}
-        run: ./gradlew ${{ matrix.task }} --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew ${{ matrix.task }} --no-daemon && exit 0
+            echo "Gradle failed on attempt $attempt, retrying in 20s"
+            sleep 20
+          done
+          exit 1
 
       - name: Upload jars
         uses: actions/upload-artifact@v4
