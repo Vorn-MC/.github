@@ -1,0 +1,142 @@
+name: Reusable release
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Git tag to release
+        required: true
+        type: string
+      java-version:
+        description: JDK version
+        required: false
+        type: string
+        default: "21"
+      gradle-args:
+        description: Gradle arguments
+        required: false
+        type: string
+        default: "build"
+      artifact-path:
+        description: Files to attach to the release
+        required: false
+        type: string
+        default: "build/libs/*.jar"
+      release-name:
+        description: Release title
+        required: false
+        type: string
+        default: ""
+      draft:
+        description: Create a draft release
+        required: false
+        type: boolean
+        default: false
+      prerelease:
+        description: Mark the release as a prerelease
+        required: false
+        type: boolean
+        default: false
+      publish-modrinth:
+        description: Publish to Modrinth
+        required: false
+        type: boolean
+        default: false
+      publish-curseforge:
+        description: Publish to CurseForge
+        required: false
+        type: boolean
+        default: false
+      modrinth-id:
+        description: Modrinth project ID
+        required: false
+        type: string
+        default: ""
+      curseforge-id:
+        description: CurseForge project ID
+        required: false
+        type: string
+        default: ""
+      loaders:
+        description: Comma-separated loader names for publishing
+        required: false
+        type: string
+        default: "fabric"
+      game-versions:
+        description: Newline-separated Minecraft versions for publishing
+        required: false
+        type: string
+        default: ""
+      version-type:
+        description: release, beta or alpha
+        required: false
+        type: string
+        default: "release"
+    secrets:
+      modrinth-token:
+        required: false
+      curseforge-token:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew ${{ inputs.gradle-args }} --no-daemon
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: ${{ inputs.release-name }}
+          draft: ${{ inputs.draft }}
+          prerelease: ${{ inputs.prerelease }}
+          generate_release_notes: true
+          files: ${{ inputs.artifact-path }}
+
+      - name: Publish to Modrinth
+        if: ${{ inputs.publish-modrinth }}
+        uses: Kir-Antipov/mc-publish@v3
+        with:
+          modrinth-id: ${{ inputs.modrinth-id }}
+          modrinth-token: ${{ secrets.modrinth-token }}
+          files: ${{ inputs.artifact-path }}
+          name: ${{ inputs.release-name }}
+          version: ${{ inputs.tag }}
+          version-type: ${{ inputs.version-type }}
+          loaders: ${{ inputs.loaders }}
+          game-versions: ${{ inputs.game-versions }}
+          changelog-file: CHANGELOG.md
+
+      - name: Publish to CurseForge
+        if: ${{ inputs.publish-curseforge }}
+        uses: Kir-Antipov/mc-publish@v3
+        with:
+          curseforge-id: ${{ inputs.curseforge-id }}
+          curseforge-token: ${{ secrets.curseforge-token }}
+          files: ${{ inputs.artifact-path }}
+          name: ${{ inputs.release-name }}
+          version: ${{ inputs.tag }}
+          version-type: ${{ inputs.version-type }}
+          loaders: ${{ inputs.loaders }}
+          game-versions: ${{ inputs.game-versions }}
+          changelog-file: CHANGELOG.md
