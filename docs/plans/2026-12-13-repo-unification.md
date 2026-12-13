@@ -177,7 +177,7 @@ Verification:
 ### Phase 2 — Low-risk normalisation
 
 - [ ] Set description, homepage and topics on `Invsize`, `GroundRules` and `Wayweaver`.
-- [ ] Transfer or recreate the `YoannDev90` gists under the organisation account, then replace the links in the org README.
+- [ ] Decide whether to keep the maintainer-owned gists (documented as an exception) or replace them with the wikis site, then update the org README links.
 - [ ] Replace `YoannDev90` repository links with `Vorn-MC` in StackableTools metadata.
 - [ ] Use `VornMC` as the metadata author, keeping individual credits in README and wiki after confirming authorship.
 - [ ] Add `CHANGELOG.md` where missing.
