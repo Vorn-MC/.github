@@ -6,6 +6,8 @@ This repository is the public face of the Vorn-MC Minecraft mods: the organisati
 
 These rules apply to every repository in the organisation. Each repository has a short `AGENTS.md` that links back to this section for the common instructions.
 
+See [`docs/REPO-CONVENTIONS.md`](docs/REPO-CONVENTIONS.md) for the repository, naming, package, build, documentation, CI and release conventions. New repositories start from `Vorn-MC/mod-template`.
+
 ### English only
 
 - Write code, identifiers, comments, commit messages and documentation in English.
@@ -26,6 +28,15 @@ These rules apply to every repository in the organisation. Each repository has a
 - Never push directly to `main`; push a feature branch instead.
 - Mention every repository touched, because a mod change often spans a mod repository and `Vorn-MC/wikis`.
 
+### Before opening a pull request
+
+- [ ] English only in code, comments, commits and documentation.
+- [ ] Small, focused commits; the branch was pushed after each commit.
+- [ ] `./gradlew build` and tests pass, or the pull request explains why they were not run.
+- [ ] Mod ID, data namespace and config path are unchanged, or a migration is included.
+- [ ] README, `AGENTS.md`, `CHANGELOG.md` and the wiki are updated when behaviour changes.
+- [ ] The mod appears in the organisation README, profile, landing page and mod matrix.
+
 ## What lives here
 
 | Path | Purpose |
@@ -36,6 +47,7 @@ These rules apply to every repository in the organisation. Each repository has a
 | `README.md` | Repository overview and documentation index |
 | `assets/branding/` | Logo set (SVG and PNG) |
 | `assets/social/` | 1280×640 social preview cards |
+| `docs/` | Repository conventions, templates and the unification plan |
 | `scripts/make-social.py` | Regenerates `assets/social/*.png` with Pillow |
 | `.github/workflows/pages.yml` | Deploys the site and assets to GitHub Pages |
 | `AGENTS.md` | This file |
@@ -48,6 +60,7 @@ These rules apply to every repository in the organisation. Each repository has a
 | [`Vorn-MC/Invsize`](https://github.com/Vorn-MC/Invsize) | Inventory size mod |
 | [`Vorn-MC/StackableTools`](https://github.com/Vorn-MC/StackableTools) | Stackable items mod |
 | [`Vorn-MC/GroundRules`](https://github.com/Vorn-MC/GroundRules) | Structure placement mod |
+| [`Vorn-MC/Wayweaver`](https://github.com/Vorn-MC/Wayweaver) | Procedural road network mod |
 
 Mod code belongs in the mod repositories. Do not copy mod source here. Documentation belongs in `Vorn-MC/wikis`, not in this repository.
 
@@ -60,12 +73,14 @@ Keep these values in sync with each mod's metadata. If a mod changes its support
 | Invsize | `Invsize` | 1.20.1 | Fabric, Forge | 17 | Apache-2.0 |
 | StackableTools | `StackableTools` | 1.20 – 26.3 | Fabric, NeoForge, Horizon | 17+ | CC0-1.0 |
 | Ground Rules | `GroundRules` | 26.1 – 26.4 | Fabric, Forge | 25 | MIT |
+| Wayweaver | `Wayweaver` | 26.1.2 | Fabric | 25 | CC0-1.0 |
 
 Authoritative metadata files:
 
 - Invsize: `fabric/src/main/resources/fabric.mod.json`, `forge/src/main/resources/META-INF/mods.toml`
 - StackableTools: `fabric/main/resources/fabric.mod.json`, `neoforge/src/main/resources/META-INF/neoforge.mods.toml`, `versions.json`
 - Ground Rules: `src/fabric/resources/fabric.mod.json`, `forge-<version>/src/main/resources/META-INF/mods.toml`, `gradle.properties`
+- Wayweaver: `src/main/resources/fabric.mod.json`
 
 ## Build, preview and deploy
 

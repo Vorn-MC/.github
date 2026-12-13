@@ -15,3 +15,4 @@
 - [Invsize](https://github.com/Vorn-MC/Invsize) — configurable inventory size for Minecraft 1.20.1 (Fabric, Forge).
 - [StackableTools](https://github.com/Vorn-MC/StackableTools) — stackable tools, potions and enchanted books (Fabric, NeoForge, Horizon).
 - [Ground Rules](https://github.com/Vorn-MC/GroundRules) — smarter structure placement for Minecraft 26.x (Fabric, Forge).
+- [Wayweaver](https://github.com/Vorn-MC/Wayweaver) — scenic, terrain-following roads between villages and structures (Fabric).
