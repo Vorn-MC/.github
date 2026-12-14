@@ -56,12 +56,12 @@ jobs:
       - name: Build ${{ matrix.task }}
         working-directory: ${{ inputs.working-directory }}
         run: |
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             if ./gradlew ${{ matrix.task }} --no-daemon; then
               exit 0
             fi
             echo "Gradle failed on attempt $attempt, retrying in 20s"
-            sleep 20
+            sleep 30
           done
           exit 1
 
