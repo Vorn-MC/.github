@@ -38,7 +38,7 @@ The documentation is written in MDX in [`Vorn-MC/wikis`](https://github.com/Vorn
 | StackableTools GitHub wiki | https://github.com/Vorn-MC/StackableTools/wiki |
 | Invsize GitHub wiki | https://github.com/Vorn-MC/Invsize/wiki |
 | Ground Rules GitHub wiki | https://github.com/Vorn-MC/GroundRules/wiki |
-| Wayweaver GitHub wiki | https://github.com/Vorn-MC/Wayweaver/wiki |
+| Wayweaver docs page | https://vorn-mc.github.io/wikis/wayweaver/ |
 
 Released mods also have a multi-file gist mirror created by `npm run wiki:sync`:
 
